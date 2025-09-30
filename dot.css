@@ -1,0 +1,41 @@
+/* Add trailing dot to TOC numbers in the sidebar */
+.tocsublist td[align="right"]::after,
+.tocviewsublistonly td[align="right"]::after {
+  content: ".";
+  padding-left: 0.05em;  /* Tighten up against number */
+  padding-right: 0.2em;  /* Spacing before heading text */
+}
+.heading tt::before {
+  content: ".";
+  padding-right: 0.1em; /* Adjust spacing between dot and heading text */
+}
+
+.heading tt {
+  font-family: inherit;
+  font-size: inherit;
+  padding-left: 0;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   1  triangle-toggle TOC block (numbers are in a <td align="right">)
+   ──────────────────────────────────────────────────────────── */
+.tocviewsublistonly td[align="right"]::after {
+  content: ".";
+  padding-left: 0.05em;   /* snug against digit */
+  padding-right: 0.2em;   /* gap before link cell */
+}
+
+/* ──────────────────────────────────────────────────────────────
+   2  sticky sidebar TOC (numbers are digits + &nbsp; inside a span)
+   ──────────────────────────────────────────────────────────── */
+.tocsublinknumber tt::before {    /* put dot right before the &nbsp; */
+  content: ".";
+  padding-right: 0.05em;  /* small gap before the space */
+}
+
+/* Make the &nbsp; spacer look like surrounding text (no monospace) */
+.tocsublinknumber tt {
+  font-family: inherit;
+  font-size: inherit;
+  padding-left: 0;
+}
